@@ -10,7 +10,6 @@ async function register({ school_id, password: plainPassword, full_name, email }
   }
 
   const password_hash = await password.hash(plainPassword);
-
   const user = await userRepository.create({
     school_id,
     password_hash,
@@ -32,10 +31,11 @@ async function register({ school_id, password: plainPassword, full_name, email }
 
 async function login({ school_id, password: plainPassword }) {
   const account = await userRepository.findForLogin(school_id);
-  const ok = await password.matches(plainPassword, account?.password_hash);
-  if (!account || !ok) {
+  const ok = await password.matches(plainPassword, account ? account.password_hash : null);
+  if (!ok) {
     throw unauthorized('School ID or password is incorrect.', 'INVALID_CREDENTIALS');
   }
+
   return {
     token: token.issue(account),
     user: {
