@@ -1,4 +1,4 @@
-# NightShift.exe API Backend
+﻿# NightShift.exe API Backend
 API for **NightShift.exe**, a tournament game for the SorSU Bulan Campus library. CS 313 Software Engineering 1, A.Y. 2026-2027.
 - Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-1
 - Group and game concept: g1-nightshift
@@ -80,10 +80,7 @@ SCORE - stores best night reached and total survival time
 
 All demo users share the same password: `nightshift123`
 
-| user_id | school_id | role |
-
-|---|---|---|
-
-| host1 | SCHOOL001 | host |
-
-| player1 | SCHOOL001 | player |
+| user_id | school_id | full_name | email | role |
+|---|---|---|---|---|
+| 1 | SCHOOL001 | Host One | host1@school.edu | HOST |
+| 2 | SCHOOL002 | Player One | player1@school.edu | PLAYER |
