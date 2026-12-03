@@ -1,5 +1,5 @@
 const userRepository = require('../repositories/user.repository');
-const { notFound, forbidden } = require('../errors/app-error');
+const { notFound, conflict } = require('../errors/app-error');
 
 async function listUsers() {
   const users = await userRepository.findAll();
@@ -18,7 +18,7 @@ async function updateRole(targetId, newRole, actor) {
     throw notFound('USER_NOT_FOUND', 'User not found.');
   }
   if (target.user_id === actor.user_id) {
-    throw forbidden('You cannot change your own role.');
+    throw conflict('CANNOT_CHANGE_OWN_ROLE', 'You cannot change your own role.');
   }
   await userRepository.update(target, { role: newRole });
   return {
