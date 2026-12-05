@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/847966/start"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_15pi}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 OK', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 5000

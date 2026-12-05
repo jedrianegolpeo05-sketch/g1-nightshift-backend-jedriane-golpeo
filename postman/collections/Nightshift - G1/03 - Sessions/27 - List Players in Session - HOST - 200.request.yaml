@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/847966/players"
+method: GET
+headers:
+  Authorization: Bearer {{hostToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0n3o}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 OK', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 4000

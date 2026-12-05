@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "set_id": 3
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      const code = j.data && (j.data.code || j.data.sessionCode);
+      if (code) pm.collectionVariables.set('sessionCode', code);
+    language: text/javascript
+order: 1000

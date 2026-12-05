@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/question-sets"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "My Admin Quiz",
+      "category": "General"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0d3y}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      const id = j.data && (j.data.id || j.data.questionSetId);
+      if (id) pm.collectionVariables.set('questionSetId', id);
+    language: text/javascript
+order: 1000

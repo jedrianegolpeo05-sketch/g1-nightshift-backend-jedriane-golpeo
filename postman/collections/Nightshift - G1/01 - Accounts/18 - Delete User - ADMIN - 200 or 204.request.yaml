@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/2"
+method: DELETE
+headers:
+  Authorization: Bearer {{adminToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_027r}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 or 204', () => pm.expect([200,204]).to.include(pm.response.code));
+    language: text/javascript
+order: 8000

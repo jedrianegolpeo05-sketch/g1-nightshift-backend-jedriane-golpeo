@@ -1,0 +1,4 @@
+name: Nightshift Local
+values:
+  - key: baseUrl
+    value: ''

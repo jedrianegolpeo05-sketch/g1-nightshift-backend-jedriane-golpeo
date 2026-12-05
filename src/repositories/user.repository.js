@@ -25,4 +25,8 @@ function update(user, changes) {
   return user.update(changes);
 }
 
-module.exports = { findBySchoolId, findForLogin, findById, findAll, create, update };
+function destroy(user) {
+  return user.destroy();
+}
+
+module.exports = { findBySchoolId, findForLogin, findById, findAll, create, update, destroy };

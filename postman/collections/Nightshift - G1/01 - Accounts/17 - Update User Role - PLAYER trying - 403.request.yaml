@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/3/role"
+method: PATCH
+headers:
+  Authorization: Bearer {{playerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "role": "HOST"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04gs}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('403 Forbidden', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 7000

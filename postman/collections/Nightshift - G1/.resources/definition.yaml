@@ -1,0 +1,69 @@
+$kind: collection
+description: ""
+variables:
+  - key: baseUrl
+    value: http://localhost:3000
+    disabled: false
+  - key: playerToken
+    value: ""
+    disabled: false
+  - key: playerId
+    value: ""
+    disabled: false
+  - key: hostToken
+    value: ""
+    disabled: false
+  - key: adminToken
+    value: ""
+    disabled: false
+  - key: questionSetId
+    value: ""
+    disabled: false
+  - key: sessionCode
+    value: ""
+    disabled: false
+  - key: secondPlayerToken
+    value: ""
+    disabled: false
+  - key: json_web_token_0lsd
+    secret: true
+    disabled: false
+  - key: json_web_token_0a0o
+    secret: true
+    disabled: false
+  - key: json_web_token_04s7
+    secret: true
+    disabled: false
+  - key: json_web_token_01sd
+    secret: true
+    disabled: false
+  - key: json_web_token_137j
+    secret: true
+    disabled: false
+  - key: json_web_token_04gs
+    secret: true
+    disabled: false
+  - key: json_web_token_027r
+    secret: true
+    disabled: false
+  - key: json_web_token_0d3y
+    secret: true
+    disabled: false
+  - key: json_web_token_0gol
+    secret: true
+    disabled: false
+  - key: json_web_token_18tv
+    secret: true
+    disabled: false
+  - key: json_web_token_14wd
+    secret: true
+    disabled: false
+  - key: json_web_token_06oi
+    secret: true
+    disabled: false
+  - key: json_web_token_0n3o
+    secret: true
+    disabled: false
+  - key: json_web_token_15pi
+    secret: true
+    disabled: false

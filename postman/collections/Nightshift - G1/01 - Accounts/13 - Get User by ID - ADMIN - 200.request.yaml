@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/2"
+method: GET
+headers:
+  Authorization: Bearer {{adminToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0a0o}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('200 OK', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 3000

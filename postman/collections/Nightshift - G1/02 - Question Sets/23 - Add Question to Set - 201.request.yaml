@@ -1,0 +1,23 @@
+$kind: http-request
+url: "URL: {{baseUrl}}/api/v1/question-sets/3/questions"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "question_text": "What is the capital of the Philippines?",
+      "options": ["Manila", "Cebu", "Davao", "Baguio"],
+      "correct_answer": "Manila"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_14wd}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('201 or 200', () => pm.expect([200,201]).to.include(pm.response.code));
+    language: text/javascript
+order: 5000

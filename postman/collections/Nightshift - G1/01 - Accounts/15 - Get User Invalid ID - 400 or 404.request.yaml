@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/9999"
+method: GET
+headers:
+  Authorization: Bearer {{adminToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_01sd}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('400 or 404', () => pm.expect([400,404]).to.include(pm.response.code));
+    language: text/javascript
+order: 5000

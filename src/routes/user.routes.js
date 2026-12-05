@@ -5,9 +5,16 @@ const validate = require('../middlewares/validate');
 const rules = require('../validators/user.validator');
 const router = Router();
 
-router.use(requireUser('ADMIN'));
+// ADMIN only - List
+router.get('/', requireUser('ADMIN'), controller.list);
 
-router.get('/', controller.list);
-router.patch('/:id/role', rules.updateRoleRules, validate, controller.updateRole);
+// ADMIN only - Update Role
+router.patch('/:id/role', requireUser('ADMIN'), rules.updateRoleRules, validate, controller.updateRole);
+
+// ADMIN can view anyone, PLAYER can view self only
+router.get('/:id', requireUser('ADMIN', 'PLAYER'), controller.getById);
+
+// ADMIN only - Delete
+router.delete('/:id', requireUser('ADMIN'), controller.remove);
 
 module.exports = router;

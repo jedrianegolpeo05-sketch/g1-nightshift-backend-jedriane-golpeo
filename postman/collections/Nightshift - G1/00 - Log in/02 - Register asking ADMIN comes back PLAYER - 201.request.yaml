@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "school_id": "2024-0002",
+      "password": "Player123!",
+      "full_name": "Sneaky Admin",
+      "email": "sneaky@test.com",
+      "role": "ADMIN"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      const user = j.user || (j.data && j.data.user);
+      pm.test('Role forced to PLAYER', () => pm.expect(user.role).to.eql('PLAYER'));
+    language: text/javascript
+order: 2000

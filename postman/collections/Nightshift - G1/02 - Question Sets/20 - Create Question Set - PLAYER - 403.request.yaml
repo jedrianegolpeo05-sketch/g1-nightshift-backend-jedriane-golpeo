@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/question-sets"
+method: POST
+headers:
+  Authorization: Bearer {{playerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Player Try 888",
+      "description": "Should fail",
+      "category": "GENERAL"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0gol}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('403 Forbidden', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 2000
