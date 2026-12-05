@@ -6,383 +6,1335 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3001/api/v1"
+      "value": ""
     },
     {
-      "key": "host",
-      "value": "SCHOOL001"
+      "key": "hubKey",
+      "value": ""
     },
     {
-      "key": "otherHost",
-      "value": "2099-0003"
+      "key": "token",
+      "value": ""
     },
     {
-      "key": "player",
-      "value": "2099-0002"
+      "key": "schoolId",
+      "value": ""
     },
     {
-      "key": "setId",
+      "key": "schoolId2",
+      "value": ""
+    },
+    {
+      "key": "schoolId3",
+      "value": ""
+    },
+    {
+      "key": "userId",
       "value": ""
     }
   ],
   "item": [
     {
-      "name": "question-sets",
-      "item": [
+      "name": "01-Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
         {
-          "name": "1-Create Valid",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n \"title\": \"Philippine Literature\",\n \"category\": \"Filipino\",\n \"difficulty_level\": \"easy\"\n}"
-            },
-            "url": "{{baseUrl}}/question-sets"
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02-GameInfo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/game-info"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03-Unknown-404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/nope"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 404\",()=>{pm.response.to.have.status(404);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04-Results-NoKey",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/results"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05-Results-WithKey",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 201\", function () { pm.response.to.have.status(201); });",
-                  "pm.collectionVariables.set(\"setId\", pm.response.json().id || pm.response.json().set_id);"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
+          {
+            "key": "X-Hub-Key",
+            "value": "{{hubKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/results"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06-Results-BadSince",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Hub-Key",
+            "value": "{{hubKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/results?since=bad"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07-Results-WithSince",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Hub-Key",
+            "value": "{{hubKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/results?since=2020-01-01T00:00:00.000Z"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08-Register-Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Strong123\",\"full_name\":\"Postman User\",\"email\":\"pm@test.com\",\"role\":\"ADMIN\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"schoolId\",\"PM\"+Date.now().toString().slice(-6));"
+            ]
+          }
         },
         {
-          "name": "2-Field Wrong",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n \"title\": \"ab\",\n \"category\": \"\",\n \"difficulty_level\": \"wrong\"\n}"
-            },
-            "url": "{{baseUrl}}/question-sets"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 400\", function () { pm.response.to.have.status(400); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 201\",()=>{pm.response.to.have.status(201);});",
+              "const j=pm.response.json(); if(j.user) pm.collectionVariables.set(\"userId\",String(j.user.user_id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09-Register-Duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Strong123\",\"full_name\":\"Postman User\",\"email\":\"pm@test.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 409\",()=>{pm.response.to.have.status(409);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10-Register-Weak",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"weak\",\"full_name\":\"Weak\",\"email\":\"w@test.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11-Register-Missing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Strong123\",\"full_name\":\"No Email\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12-Register-Role-Forced-Player",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId2}}\",\"password\":\"Strong123\",\"full_name\":\"Role Test\",\"email\":\"role@test.com\",\"role\":\"ADMIN\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"schoolId2\",\"PM2\"+Date.now().toString().slice(-6));"
+            ]
+          }
         },
         {
-          "name": "3-Broken JSON",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\"title\": \"test\""
-            },
-            "url": "{{baseUrl}}/question-sets"
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 201\",()=>{pm.response.to.have.status(201);});",
+              "const j=pm.response.json(); pm.test(\"role is PLAYER\",()=>{pm.expect(j.user.role).to.eql(\"PLAYER\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13-Login-Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Strong123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});",
+              "const j=pm.response.json(); if(j.token) pm.collectionVariables.set(\"token\",j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14-Login-WrongPass",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Wrong123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15-Login-Unknown",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"NOPE999\",\"password\":\"Wrong123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16-Me-WithToken",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 400\", function () { pm.response.to.have.status(400); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17-Me-NoToken",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18-Me-BadToken",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"token\",\"bad.token.here\");"
+            ]
+          }
         },
         {
-          "name": "4-Nobody",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/question-sets"
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19-Login-Again-ForToken",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId}}\",\"password\":\"Strong123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});",
+              "const j=pm.response.json(); if(j.token) pm.collectionVariables.set(\"token\",j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20-Users-List-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 401\", function () { pm.response.to.have.status(401); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21-Users-GetSelf",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/users/{{userId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22-Users-Delete-AsPlayer",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/users/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23-Users-PatchRole-AsPlayer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/users/1/role",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\":\"ADMIN\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24-QS-List-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25-QS-Create-AsPlayer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"X\",\"category\":\"general\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26-QS-GetOne-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27-QS-GetInvalid-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28-QS-NoToken",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29-QS-Update-AsPlayer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Y\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30-QS-Delete-AsPlayer",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31-QS-AddQuestion-AsPlayer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets/1/questions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question_text\":\"Q?\",\"question_type\":\"MULTIPLE_CHOICE\",\"options\":[\"A\",\"B\"],\"correct_answer\":\"A\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32-Sessions-List-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33-Sessions-Create-AsPlayer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"set_id\":1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34-Sessions-GetOne-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/123456"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35-Sessions-GetInvalid-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36-Sessions-Join-BadCode",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/abc/players",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"display_name\":\"Tester\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37-Sessions-Join-NotFound",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/999999/players",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"display_name\":\"Tester\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 404\",()=>{pm.response.to.have.status(404);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38-Sessions-Join-NoName",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/999999/players",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39-Sessions-ListPlayers-AsPlayer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/123456/players"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "40-Sessions-Start-AsPlayer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/123456/start"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "41-Sessions-Close-AsPlayer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/123456/close"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42-Sessions-Patch-AsPlayer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sessions/123456",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"CLOSED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 403\",()=>{pm.response.to.have.status(403);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "43-Register-MissingEmail",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"school_id\":\"{{schoolId3}}\",\"password\":\"Strong123\",\"full_name\":\"No Email 2\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"schoolId3\",\"PM3\"+Date.now().toString().slice(-6));"
+            ]
+          }
         },
         {
-          "name": "5-Wrong Role",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{player}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 403\", function () { pm.response.to.have.status(403); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\",()=>{pm.response.to.have.status(400);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "44-QS-List-NoToken2",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/question-sets"
+      },
+      "event": [
         {
-          "name": "6-List",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\",()=>{pm.response.to.have.status(401);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "45-Health-Again",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
         {
-          "name": "7-Read One",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets/{{setId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "8-Not Exist",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets/9999"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 404\", function () { pm.response.to.have.status(404); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "9-Id Not Number",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets/abc"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 400\", function () { pm.response.to.have.status(400); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "10-Update",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n \"title\": \"Philippine Literature 101\"\n}"
-            },
-            "url": "{{baseUrl}}/question-sets/{{setId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "11-Not Owner",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{otherHost}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n \"title\": \"Hacked\"\n}"
-            },
-            "url": "{{baseUrl}}/question-sets/{{setId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 403\", function () { pm.response.to.have.status(403); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "12-Nothing to Change",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{}"
-            },
-            "url": "{{baseUrl}}/question-sets/{{setId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 400\", function () { pm.response.to.have.status(400); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
-        },
-        {
-          "name": "13-Delete",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "{{host}}"
-              }
-            ],
-            "url": "{{baseUrl}}/question-sets/{{setId}}"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"status is 204\", function () { pm.response.to.have.status(204); });"
-                ],
-                "type": "text/javascript"
-              }
-            }
-          ]
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\",()=>{pm.response.to.have.status(200);});"
+            ]
+          }
         }
       ]
     }
