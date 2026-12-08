@@ -1,5 +1,4 @@
 'use strict';
-
 module.exports = {
   async up(queryInterface, Sequelize) {
     const table = await queryInterface.describeTable('game_sessions');
@@ -17,7 +16,6 @@ module.exports = {
       });
     }
   },
-
   async down(queryInterface, Sequelize) {
     const table = await queryInterface.describeTable('game_sessions');
     if (table.question_started_at) {
