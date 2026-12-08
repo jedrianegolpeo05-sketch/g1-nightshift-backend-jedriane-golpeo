@@ -8,8 +8,12 @@ body:
   type: text
   content: |-
     {
-      "set_id": 3
+      "set_id": 1
     }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_16gg}}"
 scripts:
   - type: afterResponse
     code: |-

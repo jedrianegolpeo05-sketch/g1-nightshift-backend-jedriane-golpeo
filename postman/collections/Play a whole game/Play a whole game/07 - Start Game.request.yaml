@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/start"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+order: 7000

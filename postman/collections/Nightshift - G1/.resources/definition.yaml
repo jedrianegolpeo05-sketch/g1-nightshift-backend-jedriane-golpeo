@@ -67,3 +67,15 @@ variables:
   - key: json_web_token_15pi
     secret: true
     disabled: false
+  - key: json_web_token_0w31
+    secret: true
+    disabled: false
+  - key: json_web_token_15ut
+    secret: true
+    disabled: false
+  - key: json_web_token_06m6
+    secret: true
+    disabled: false
+  - key: json_web_token_16gg
+    secret: true
+    disabled: false

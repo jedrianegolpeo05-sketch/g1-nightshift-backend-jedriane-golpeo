@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/players"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{p1Token}}
+body:
+  type: text
+  content: |-
+    {
+      "display_name": "PlayerOne"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_15a8}}"
+order: 4000

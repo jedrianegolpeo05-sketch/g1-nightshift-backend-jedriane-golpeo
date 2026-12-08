@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/players"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{p2Token}}
+body:
+  type: text
+  content: |-
+    {
+      "display_name": "PlayerTwo"
+    }
+order: 6000

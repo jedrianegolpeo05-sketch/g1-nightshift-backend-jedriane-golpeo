@@ -10,8 +10,10 @@ const createRules = [
 
 const statusRules = [
   codeParam,
-  body('status').isIn(['RUNNING', 'CLOSED'])
+  body('status').optional().isIn(['RUNNING', 'CLOSED'])
     .withMessage('status must be RUNNING or CLOSED'),
+  body('current_position').optional().isInt({ min: 1 })
+    .withMessage('current_position must be a number starting at 1'),
 ];
 
 const joinRules = [
@@ -26,9 +28,10 @@ const joinRules = [
     .withMessage('display_name must be 2 to 24 characters long'),
 ];
 
-module.exports = {
+const answerRules = [
   codeParam,
-  createRules,
-  statusRules,
-  joinRules,
-};
+  body('question_id').isInt({ min: 1 }).withMessage('question_id is required and must be a number'),
+  body('choice_id').isInt({ min: 0 }).withMessage('choice_id is required and must be a number'),
+];
+
+module.exports = { codeParam, createRules, statusRules, updateRules: statusRules, joinRules, answerRules, };

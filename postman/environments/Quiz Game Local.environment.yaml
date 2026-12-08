@@ -1,0 +1,12 @@
+name: Quiz Game Local
+values:
+  - key: pin
+    value: ''
+  - key: Current value
+    value: ''
+  - key: baseUrl
+    value: ''
+  - key: hubKey
+    value: ''
+  - key: Current value
+    value: ''

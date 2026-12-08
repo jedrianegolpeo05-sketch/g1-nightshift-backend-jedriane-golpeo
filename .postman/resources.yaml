@@ -10,6 +10,7 @@ cloudResources:
     ../postman/collections/G1 Nightshift - Week 11-1: b6aa439d-281a-4e6d-8be3-3036d7425466
     ../postman/collections/G1 Nightshift - Week 11 Module 2: a2b0919c-b154-4f88-9c6e-52f27493ffb8
     ../postman/collections/Nightshift - G1: c585944d-ae43-4e0a-87da-554540e7e05f
+    ../postman/collections/Play a whole game: 3fe52e24-1ab9-4dd7-a298-1f7f5426dfe3
 
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
