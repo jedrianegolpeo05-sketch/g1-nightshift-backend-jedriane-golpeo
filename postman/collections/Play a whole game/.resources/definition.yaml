@@ -1,0 +1,27 @@
+$kind: collection
+description: ""
+variables:
+  - key: baseUrl
+    value: http://localhost:3001/api/v1
+    disabled: false
+  - key: hostToken
+    secret: true
+    disabled: false
+  - key: p1Token
+    secret: true
+    disabled: false
+  - key: p2Token
+    value: ""
+    disabled: false
+  - key: pin
+    value: "931608"
+    disabled: false
+  - key: hubKey
+    value: PASTE-HUB-KEY-MO-DITO
+    disabled: false
+  - key: json_web_token_15a8
+    secret: true
+    disabled: false
+  - key: json_web_token_1cdz
+    secret: true
+    disabled: false

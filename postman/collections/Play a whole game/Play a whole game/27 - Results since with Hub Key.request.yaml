@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/results?since=2026-12-08T00:00:00Z"
+method: GET
+headers:
+  X-Hub-Key: "{{hubKey}}"
+queryParams:
+  since: 2026-12-08T00:00:00Z
+order: 27000

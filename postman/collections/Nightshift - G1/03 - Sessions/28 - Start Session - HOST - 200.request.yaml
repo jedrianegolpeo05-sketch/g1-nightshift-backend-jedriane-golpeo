@@ -1,12 +1,12 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/sessions/847966/start"
+url: "{{baseUrl}}/api/v1/sessions/399338/start"
 method: POST
 headers:
   Authorization: Bearer {{hostToken}}
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_15pi}}"
+    token: "{{json_web_token_0w31}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));

@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{hostToken}}
+body:
+  type: json
+  content: "{\r\n  \"current_position\": 4\r\n}"
+order: 19000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/answers"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{p1Token}}
+body:
+  type: text
+  content: |-
+    {
+      "question_id": 4,
+      "selected_index": 0
+    }
+order: 20000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/close"
+method: POST
+headers:
+  Authorization: Bearer {{hostToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1cdz}}"
+order: 25000

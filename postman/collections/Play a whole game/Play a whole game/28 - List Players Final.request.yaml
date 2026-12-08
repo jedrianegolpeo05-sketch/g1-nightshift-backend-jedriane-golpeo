@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/players"
+method: GET
+headers:
+  Authorization: Bearer {{hostToken}}
+order: 28000

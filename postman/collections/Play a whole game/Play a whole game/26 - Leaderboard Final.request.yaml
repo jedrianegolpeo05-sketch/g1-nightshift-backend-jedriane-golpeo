@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/sessions/{{pin}}/leaderboard?limit=10"
+method: GET
+headers:
+  Authorization: Bearer {{hostToken}}
+queryParams:
+  limit: "10"
+order: 26000
