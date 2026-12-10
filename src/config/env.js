@@ -18,6 +18,11 @@ process.env.NODE_ENV = process.env.NODE_ENV || 'development';
 process.env.BCRYPT_ROUNDS = process.env.BCRYPT_ROUNDS || '10';
 process.env.DB_SSL = process.env.DB_SSL || 'false';
 
+// When running tests, use a separate database so tests never wipe dev data
+if (process.env.NODE_ENV === 'test' && process.env.DB_NAME && !process.env.DB_NAME.endsWith('_test')) {
+  process.env.DB_NAME = `${process.env.DB_NAME}_test`;
+}
+
 module.exports = {
   ...process.env,
   corsOrigins: (process.env.CORS_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean),
