@@ -74,5 +74,15 @@ exports.addQuestion = async (setId, payload, user) => {
     e.status = 404;
     throw e;
   }
+  const options = payload?.options || payload?.choices || [];
+  if (Array.isArray(options)) {
+    const correctCount = options.filter((o) => o && (o.is_correct === true || o.isCorrect === true || o.correct === true)).length;
+    if (correctCount > 1) {
+      const e = new Error('Only one choice can be correct.');
+      e.status = 400;
+      e.code = 'VALIDATION_FAILED';
+      throw e;
+    }
+  }
   return repo.addQuestion(numId, payload);
 };

@@ -85,3 +85,10 @@ All demo users share the same password: `nightshift123`
 |---|---|---|---|---|
 | 1 | SCHOOL001 | Host One | host1@school.edu | HOST |
 | 2 | SCHOOL002 | Player One | player1@school.edu | PLAYER |
+
+## How to run the tests
+
+npm install
+npm test
+npm test -- tests/api
+npm run test:coverage
