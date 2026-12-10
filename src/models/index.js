@@ -1,7 +1,24 @@
 'use strict';
 const { Sequelize, DataTypes } = require('sequelize');
 const env = require('../config/env');
-const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, { host: env.DB_HOST, port: env.DB_PORT, dialect: env.DB_DIALECT || 'postgres', logging: false });
+
+let sequelize;
+
+if (env.DATABASE_URL) {
+  sequelize = new Sequelize(env.DATABASE_URL, {
+    dialect: env.DB_DIALECT || 'postgres',
+    logging: false,
+    dialectOptions: env.DB_SSL === 'true' ? { ssl: { require: true, rejectUnauthorized: false } } : {},
+  });
+} else {
+  sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, {
+    host: env.DB_HOST,
+    port: env.DB_PORT,
+    dialect: env.DB_DIALECT || 'postgres',
+    logging: false,
+  });
+}
+
 const db = {};
 const User = require('./user')(sequelize, DataTypes);
 const QuestionSet = require('./question-set')(sequelize, DataTypes);
