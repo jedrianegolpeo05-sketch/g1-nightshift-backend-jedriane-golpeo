@@ -1,4 +1,4 @@
-﻿openapi: 3.0.3
+openapi: 3.0.3
 info:
   title: G1 Nightshift API
   version: 1.0.0
@@ -95,7 +95,8 @@ paths:
               type: object
               properties:
                 school_id: { type: string }
-                nickname: { type: string }
+                full_name: { type: string }
+                email: { type: string }
                 password: { type: string }
       responses:
         '201': { description: Account created }
@@ -359,7 +360,7 @@ paths:
               type: object
               properties:
                 school_id: { type: string }
-                nickname: { type: string }
+                display_name: { type: string }
       responses:
         '201': { description: Joined session }
         '400': { description: Validation failed, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
