@@ -6,7 +6,7 @@ Live API: https://g1-nightshift-backend-jedriane-golpeo.onrender.com/api/v1
 [API Docs](https://g1-nightshift-backend-jedriane-golpeo.onrender.com/docs/)
 
 API for **NightShift.exe**, a tournament game for the SorSU Bulan Campus library. CS 313 Software Engineering 1, A.Y. 2026-2027.
-- Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-1
+- Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-2
 - Group and game concept: g1-nightshift
 This is my own build of my group's game concept. Every commit in this repository was made by me, with Git, on my own computer or in my own Codespace.
 
@@ -114,5 +114,18 @@ npm test
 npm test -- tests/api
 npm run test:coverage
 
+
+
+
+## Portfolio
+
+See the full project portfolio in [docs/](docs/):
+- [Data Dictionary](docs/data-dictionary.md) — 7 tables
+- [API Reference](docs/api-reference.md) — 26 operations
+- [Technical Spec](docs/technical-spec.md)
+- [User Guide](docs/user-guide.md)
+- [SE2 Handoff](docs/se2-handoff.md)
+- [Diagrams](docs/diagrams/README.md)
+- [Changelog](CHANGELOG.md)
 
 
