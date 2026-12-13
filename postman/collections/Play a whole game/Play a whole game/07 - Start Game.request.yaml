@@ -1,6 +1,13 @@
 $kind: http-request
-url: "{{baseUrl}}/sessions/{{pin}}/start"
+url: "{{baseUrl}}/api/v1/sessions/313874/start"
 method: POST
 headers:
   Authorization: Bearer {{hostToken}}
+body:
+  type: json
+  content: "{}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_13p8}}"
 order: 7000

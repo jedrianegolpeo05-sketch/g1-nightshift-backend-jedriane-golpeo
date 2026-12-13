@@ -25,3 +25,27 @@ variables:
   - key: json_web_token_1cdz
     secret: true
     disabled: false
+  - key: json_web_token_022k
+    secret: true
+    disabled: false
+  - key: json_web_token_15z1
+    secret: true
+    disabled: false
+  - key: json_web_token_13p8
+    secret: true
+    disabled: false
+  - key: json_web_token_0mz2
+    secret: true
+    disabled: false
+  - key: json_web_token_1a2x
+    secret: true
+    disabled: false
+  - key: json_web_token_14g7
+    secret: true
+    disabled: false
+  - key: json_web_token_0q57
+    secret: true
+    disabled: false
+  - key: json_web_token_0v1a
+    secret: true
+    disabled: false

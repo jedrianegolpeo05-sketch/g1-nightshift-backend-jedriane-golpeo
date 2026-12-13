@@ -1,5 +1,5 @@
 # Development journey: NightShift.exe API
-Student: Jedriane Golpeo · Section: 3-1 · Group: g1-nightshift
+Student: Jedriane Golpeo · Section: 3-2 · Group: g1-nightshift
 One entry per milestone, written the week you did it. Newest at the bottom.
 
 ## M1 · Accounts, passwords and tokens

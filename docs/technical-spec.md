@@ -1,5 +1,5 @@
 # Technical Specification: NightShift.exe API Version 1.2, SE1 final build.
-Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-1. Group: g1-nightshift.
+Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-2. Group: g1-nightshift.
 
 ## 1. Purpose and scope
 NightShift.exe is a tournament game for the SorSU Bulan Campus library. Players survive a night shift from 00:00 to 06:00 while watching cameras and avoiding DAEMON. Hosts create question sets and manage games. The Library Game Hub reads finished games, every player, and the top 3 through GET /results. SE1 covers the backend API. SE2 will add the frontend game UI.

@@ -8,13 +8,17 @@ body:
   type: text
   content: |-
     {
-      "title": "My Admin Quiz",
-      "category": "General"
+      "title": "Host Quiz",
+      "description": "For live game",
+      "category": "General",
+      "difficulty_level": "easy",
+      "total_items": 10,
+      "time_limit_minutes": 15
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0d3y}}"
+    token: "{{json_web_token_01us}}"
 scripts:
   - type: afterResponse
     code: |-

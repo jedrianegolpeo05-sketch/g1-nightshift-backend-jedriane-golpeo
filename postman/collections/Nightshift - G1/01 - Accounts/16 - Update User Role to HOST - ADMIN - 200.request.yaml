@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/users/7/role"
+url: "{{baseUrl}}/api/v1/users/2/role"
 method: PATCH
 headers:
   Authorization: Bearer {{adminToken}}
@@ -13,7 +13,7 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_137j}}"
+    token: "{{json_web_token_0y0k}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));
