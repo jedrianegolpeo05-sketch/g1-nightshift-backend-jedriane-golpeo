@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/auth/login"
+url: "{{baseUrl}}/api/v1/auth/login"
 method: POST
 headers:
   Content-Type: application/json
@@ -7,7 +7,11 @@ body:
   type: text
   content: |-
     {
-      "email": "host@test.com",
-      "password": "password123"
+      "school_id": "HOST001",
+      "password": "HostPassword123!"
     }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_14g7}}"
 order: 1000

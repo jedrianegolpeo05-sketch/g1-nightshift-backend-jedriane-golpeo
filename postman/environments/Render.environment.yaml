@@ -1,0 +1,10 @@
+name: Render
+values:
+  - key: baseUrl
+    value: ''
+  - key: pin
+    value: ''
+  - key: adminToken
+    secret: true
+  - key: hostToken
+    value: ''

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/sessions"
+url: "{{baseUrl}}/api/v1/sessions"
 method: POST
 headers:
   Content-Type: application/json
@@ -10,4 +10,8 @@ body:
     {
       "set_id": 1
     }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_13p8}}"
 order: 2000

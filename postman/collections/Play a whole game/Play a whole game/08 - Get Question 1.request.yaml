@@ -1,6 +1,10 @@
 $kind: http-request
-url: "{{baseUrl}}/sessions/{{pin}}/question"
+url: "{{baseUrl}}/api/v1/sessions/688017/current-question"
 method: GET
 headers:
   Authorization: Bearer {{p1Token}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0v1a}}"
 order: 8000

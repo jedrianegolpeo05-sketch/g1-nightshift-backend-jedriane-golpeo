@@ -1,8 +1,12 @@
 $kind: http-request
-url: "{{baseUrl}}/sessions/{{pin}}/results?since=2026-12-08T00:00:00Z"
+url: "{{baseUrl}}/api/v1/sessions/{{pin}}/results?since=2026-12-08T00:00:00Z"
 method: GET
 headers:
   X-Hub-Key: "{{hubKey}}"
 queryParams:
   since: 2026-12-08T00:00:00Z
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1a2x}}"
 order: 27000
