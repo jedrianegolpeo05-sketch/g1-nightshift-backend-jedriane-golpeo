@@ -1,4 +1,4 @@
-﻿# NightShift.exe API Backend
+# NightShift.exe API Backend
 Live API: https://g1-nightshift-backend-jedriane-golpeo.onrender.com/api/v1
 API for **NightShift.exe**, a tournament game for the SorSU Bulan Campus library. CS 313 Software Engineering 1, A.Y. 2026-2027.
 - Developer: Jedriane Golpeo (jedrianegolpeo05-sketch), BSCS 3-1
@@ -27,6 +27,22 @@ npm run db:seed
 npm run db:check
 npm run dev
 ```
+
+## Deploying to Render
+
+Live service is deployed on Render from the `main` branch.
+
+1. Push to `main` - Render auto-deploys on every push to `main`.
+2. Render runs `npm install`, then `npm run db:migrate`, then starts with `npm start`.
+3. If the service is sleeping on the free tier, wake it first by opening the Live API URL in your browser:
+   `https://g1-nightshift-backend-jedriane-golpeo.onrender.com/api/v1`
+   Wait 30-60 seconds for the first response.
+4. Verify the deploy:
+   - `GET /api/v1/health` should return `200`
+   - `GET /api/v1/game-info` should return the game info
+   - `GET /docs/` should show the API docs
+
+Environment variables on Render are set in the Render Dashboard > Service > Environment. Never commit `.env` or real passwords.
 
 ## Environment variables
 | Key | Example | Purpose |
@@ -92,3 +108,5 @@ npm install
 npm test
 npm test -- tests/api
 npm run test:coverage
+
+
