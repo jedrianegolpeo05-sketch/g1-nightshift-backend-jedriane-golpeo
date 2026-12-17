@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/auth/login"
+url: https://g1-nightshift-backend-jedriane-golpeo.onrender.com/api/v1/auth/login
 method: POST
 headers:
   Content-Type: application/json
@@ -7,11 +7,17 @@ body:
   type: text
   content: |-
     {
-      "school_id": "HOST001",
-      "password": "HostPassword123!"
+      "school_id": "2026-ADMIN-001",
+      "password": "Nightshift2026!"
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_14g7}}"
+    token: "{{json_web_token_0shc}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      pm.environment.set("host_token", res.token);
+    language: text/javascript
 order: 1000

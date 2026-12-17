@@ -8,17 +8,14 @@ body:
   type: text
   content: |-
     {
-      "title": "Host Quiz",
-      "description": "For live game",
-      "category": "General",
-      "difficulty_level": "easy",
-      "total_items": 10,
-      "time_limit_minutes": 15
+      "title": "Short Game Set",
+      "description": "Test set for HOST001",
+      "category": "General"
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_01us}}"
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: |-

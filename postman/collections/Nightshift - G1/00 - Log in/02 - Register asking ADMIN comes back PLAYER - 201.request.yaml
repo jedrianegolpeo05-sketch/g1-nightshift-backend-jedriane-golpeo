@@ -7,10 +7,10 @@ body:
   type: text
   content: |-
     {
-      "school_id": "2024-0002",
+      "school_id": "2024-9002",
       "password": "Player123!",
       "full_name": "Sneaky Admin",
-      "email": "sneaky@test.com",
+      "email": "sneaky9002@test.com",
       "role": "ADMIN"
     }
 scripts:

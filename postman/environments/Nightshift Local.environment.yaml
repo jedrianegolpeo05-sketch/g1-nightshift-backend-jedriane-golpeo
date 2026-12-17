@@ -2,3 +2,7 @@ name: Nightshift Local
 values:
   - key: baseUrl
     value: ''
+  - key: hostSchoolId
+    value: ''
+  - key: hostPassword
+    value: ''

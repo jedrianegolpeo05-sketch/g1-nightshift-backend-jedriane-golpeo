@@ -6,7 +6,7 @@ headers:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_01sd}}"
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: pm.test('400 or 404', () => pm.expect([400,404]).to.include(pm.response.code));

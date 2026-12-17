@@ -13,7 +13,7 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0y0k}}"
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));

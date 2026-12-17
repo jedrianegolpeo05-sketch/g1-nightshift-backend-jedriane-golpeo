@@ -15,7 +15,7 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0gol}}"
+    token: "{{player_token}}"
 scripts:
   - type: afterResponse
     code: pm.test('403 Forbidden', () => pm.response.to.have.status(403));

@@ -7,13 +7,15 @@ body:
   type: text
   content: "{\r
 
-    \  \"school_id\": \"SCHOOL888\",\r
+    \  \"school_id\": \"PLAYER9002\",\r
 
-    \  \"full_name\": \"New Player\",\r
+    \  \"password\": \"Player123!\",\r
 
-    \  \"email\": \"player888@school.edu\",\r
+    \  \"full_name\": \"Player One\",\r
 
-    \  \"password\": \"Password123!\"\r
+    \  \"email\": \"player9002@test.com\",\r
+
+    \  \"role\": \"PLAYER\"\r
 
     }"
 scripts:

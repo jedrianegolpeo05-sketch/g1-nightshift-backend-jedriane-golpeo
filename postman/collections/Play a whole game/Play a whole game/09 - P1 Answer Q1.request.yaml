@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/sessions/313874/answers"
+url: "{{baseUrl}}/api/v1/sessions/905060/answers"
 method: POST
 headers:
   Content-Type: application/json
@@ -9,10 +9,12 @@ body:
   content: |-
     {
       "question_id": 1,
-      "choice_id": 0
+      "choice_id": 0,
+      "selected_option": 0,
+      "answer": 0
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0mz2}}"
+    token: "{{json_web_token_01ev}}"
 order: 9000

@@ -3,6 +3,10 @@ url: "{{baseUrl}}/api/v1/users"
 method: GET
 headers:
   Authorization: Bearer {{adminToken}}
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));

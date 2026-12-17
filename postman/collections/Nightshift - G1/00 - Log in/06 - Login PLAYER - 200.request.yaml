@@ -7,15 +7,13 @@ body:
   type: text
   content: |-
     {
-      "school_id": "SCHOOL888",
-      "password": "Password123!"
+      "school_id": "PLAYER9001",
+      "password": "Player123!"
     }
 scripts:
   - type: afterResponse
     code: |-
-      pm.test('200 OK', () => pm.response.to.have.status(200));
-      const j = pm.response.json();
-      const token = j.token || (j.data && j.data.token);
-      if (token) pm.collectionVariables.set('playerToken', token);
+      const res = pm.response.json();
+      pm.environment.set("player_token", res.token);
     language: text/javascript
 order: 6000

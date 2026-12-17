@@ -1,8 +1,14 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/question-sets/2"
+url: "{{baseUrl}}/api/v1/questions?set_id=4"
 method: GET
 headers:
   Authorization: Bearer {{hostToken}}
+queryParams:
+  set_id: "4"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));

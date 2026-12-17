@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/sessions/688017/players"
+url: "{{baseUrl}}/api/v1/sessions/237670/players"
 method: POST
 headers:
   Content-Type: application/json
@@ -7,12 +7,12 @@ body:
   type: text
   content: |-
     {
-      "display_name": "Player Two"
+      "display_name": "Juan Dela Cruz"
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0q57}}"
+    token: "{{player_token}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 or 201', () => pm.expect([200,201]).to.include(pm.response.code));

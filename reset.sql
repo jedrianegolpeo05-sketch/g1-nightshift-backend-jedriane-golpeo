@@ -1,0 +1,1 @@
+UPDATE users SET password_hash = '$2b$10$x/E6yBPrqAwiIaJGMuJnDub84uvvlOqzBx.G1cHZdSpj1hz7FG2h.' WHERE school_id = 'SCHOOL001';

@@ -49,3 +49,30 @@ variables:
   - key: json_web_token_0v1a
     secret: true
     disabled: false
+  - key: json_web_token_07zy
+    secret: true
+    disabled: false
+  - key: auth_secret_14vs
+    secret: true
+    disabled: false
+  - key: json_web_token_0xe5
+    secret: true
+    disabled: false
+  - key: json_web_token_0gfl
+    secret: true
+    disabled: false
+  - key: json_web_token_0a5c
+    secret: true
+    disabled: false
+  - key: json_web_token_01ev
+    secret: true
+    disabled: false
+  - key: json_web_token_0shc
+    secret: true
+    disabled: false
+  - key: json_web_token_0u6q
+    secret: true
+    disabled: false
+  - key: json_web_token_18n3
+    secret: true
+    disabled: false

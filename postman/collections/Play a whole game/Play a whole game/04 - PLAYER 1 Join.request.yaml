@@ -1,17 +1,14 @@
 $kind: http-request
-url: "{{baseUrl}}/api/v1/sessions/join"
+url: "{{baseUrl}}/api/v1/sessions/501009/players"
 method: POST
 headers:
   Content-Type: application/json
   Authorization: Bearer {{p1Token}}
 body:
   type: text
-  content: |-
-    {
-      "join_pin": "313874"
-    }
+  content: '{ "display_name": "Player1_501009" }'
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_0mz2}}"
+    token: "{{json_web_token_18n3}}"
 order: 4000

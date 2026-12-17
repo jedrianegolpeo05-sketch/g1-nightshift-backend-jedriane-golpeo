@@ -7,4 +7,10 @@ values:
   - key: adminToken
     secret: true
   - key: hostToken
+    secret: true
+  - key: player_token
+    value: ''
+  - key: admin_token
+    value: ''
+  - key: host_token
     value: ''

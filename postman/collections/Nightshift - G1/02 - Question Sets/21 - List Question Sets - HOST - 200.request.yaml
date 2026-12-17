@@ -3,6 +3,13 @@ url: "{{baseUrl}}/api/v1/question-sets"
 method: GET
 headers:
   Authorization: Bearer {{hostToken}}
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
 scripts:
   - type: afterResponse
     code: pm.test('200 OK', () => pm.response.to.have.status(200));
